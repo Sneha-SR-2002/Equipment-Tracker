@@ -11,6 +11,14 @@
     margin-bottom: 30px;
     
 }
+
+#root {
+  width: 100%;
+  margin: 0;
+  border: none;
+  background: #f6f6f6;
+}
+
 .search-box {
     display: flex;
     align-items: center;
@@ -46,7 +54,7 @@
 
 .equipment-list {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
