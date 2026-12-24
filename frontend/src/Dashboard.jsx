@@ -16,7 +16,7 @@ function Dashboard() {
 
     const [searchText, setSearchText] = useState('');
 
-   
+
     async function loadEquipment() {
 
         const response = await fetch('http://127.0.0.1:8000/equipment');
@@ -29,38 +29,40 @@ function Dashboard() {
         }
     }
 
-useEffect(() => {
 
-    loadEquipment();
+    useEffect(() => {
 
-    const socket = new WebSocket('ws://127.0.0.1:8000/ws');
+        loadEquipment();
 
-    socket.onopen = () => {
-        console.log('WebSocket connected!');};
+        const socket = new WebSocket('ws://127.0.0.1:8000/ws');
 
-    socket.onerror = (error) => {
-        console.log('WebSocket error:', error);};
+        socket.onopen = () => {
+            console.log('WebSocket connected!');
+        };
 
-    socket.onmessage = async (event) => {
+        socket.onmessage = (event) => {
 
-        if (event.data === 'equipment_updated') {
+            console.log('Message received:', event.data);
 
-            const response = await fetch('http://127.0.0.1:8000/equipment');
-
-            if (response.ok) {
-                const data = await response.json();
-                setEquipment(data);
+            if (event.data === 'equipment_updated') {
+                loadEquipment();
             }
+        };
 
-        }
+        socket.onerror = (error) => {
+            console.log('WebSocket error:', error);
+        };
 
-    };
+        socket.onclose = () => {
+            console.log('WebSocket disconnected');
+        };
 
-    return () => {
-        socket.close();
-    };
+        return () => {
+            socket.close();
+        };
 
-}, []);
+    }, []);
+
 
     async function deleteEquipment(id) {
 
@@ -75,6 +77,7 @@ useEffect(() => {
         }
     }
 
+
     function handleEdit(item) {
 
         setEditEquipment(item);
@@ -85,7 +88,7 @@ useEffect(() => {
         setIsAdding(false);
     }
 
-   
+
     async function handleSave() {
 
         const response = await fetch(`http://127.0.0.1:8000/equipment/${editEquipment.id}`, {
@@ -108,7 +111,7 @@ useEffect(() => {
         }
     }
 
-  
+
     function handleAdd() {
 
         setEditName('');
@@ -151,11 +154,13 @@ useEffect(() => {
         }
     }
 
+
     function handleCancel() {
 
         setEditEquipment(null);
         setIsAdding(false);
     }
+
 
     const filteredEquipment = equipment.filter((item) => {
 
@@ -164,6 +169,7 @@ useEffect(() => {
             item.type.toLowerCase().includes(searchText.toLowerCase())
         );
     });
+
 
     return (
 
@@ -192,6 +198,7 @@ useEffect(() => {
                 </button>
 
             </div>
+
 
             {(editEquipment || isAdding) && (
 
@@ -244,6 +251,7 @@ useEffect(() => {
                 </div>
 
             )}
+
 
             <div className="equipment-list">
 
