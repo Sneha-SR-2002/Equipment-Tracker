@@ -27,24 +27,20 @@ The application helps users manage equipment details. Users can add new equipmen
 
 ## How to Run
 
-### Backend
+Backend:
 
-Open the backend folder in the terminal and run:
+cd backend
+pip install -r requirements.txt websockets
+uvicorn main:app --reload
 
+Frontend:
 
-pip install -r requirements.txt
-python -m uvicorn main:app --reload --port 8000
-
-### Frontend
-
-Open another terminal and go to the frontend folder.
-
-Run:
-
+cd frontend
 npm install
 npm run dev
 
-Open the local link shown in the terminal to use the application.
+## Note
+The login screen is a UI demo and does not authenticate yet.
 
 ## Database
 
