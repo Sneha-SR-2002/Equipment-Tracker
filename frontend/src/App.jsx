@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import Navbar from './Navbar.jsx';
 import Dashboard from './Dashboard.jsx';
@@ -5,17 +6,35 @@ import Login from './Login.jsx';
 
 function App() {
 
-    const [showLogin, setShowLogin] = useState(false);
+    // Each browser tab has its own login state
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+    // Open dashboard after successful login
+    function handleLogin() {
+        setIsLoggedIn(true);
+    }
+
+    // Return to login when clicking the human icon
+    function handleLogout() {
+        setIsLoggedIn(false);
+    }
 
     return (
         <div>
-            <Navbar onUserClick={() => setShowLogin(true)} />
 
-            {showLogin ? (
-                <Login onBack={() => setShowLogin(false)} />
+            {!isLoggedIn ? (
+
+                <Login onLogin={handleLogin} />
+
             ) : (
-                <Dashboard />
+
+                <>
+                    <Navbar onUserClick={handleLogout} />
+                    <Dashboard />
+                </>
+
             )}
+
         </div>
     );
 }

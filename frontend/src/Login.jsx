@@ -3,18 +3,18 @@ import { useState } from 'react';
 import { UserRound, Lock, Mail } from 'lucide-react';
 import './Login.css';
 
-function Login({ onBack }) {
+function Login({ onLogin }) {
 
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const [email, setEmail] = useState('demo@gmail.com');
+    const [password, setPassword] = useState('123');
 
     function handleLogin(event) {
         event.preventDefault();
 
-        if (email === '' || password === '') {
-            alert('Please enter your email and password');
+        if (email === 'demo@gmail.com' && password === '123') {
+            onLogin();
         } else {
-            alert('Login form submitted!');
+            alert('Please enter the correct email and password');
         }
     }
 
@@ -30,7 +30,7 @@ function Login({ onBack }) {
                 <h2>EquiTrack</h2>
 
                 <p className="login-subtitle">
-                     Login
+                    Login
                 </p>
 
                 <form onSubmit={handleLogin}>
@@ -68,10 +68,6 @@ function Login({ onBack }) {
                     </button>
 
                 </form>
-
-                <button className="back-button" onClick={onBack}>
-                    Back to Dashboard
-                </button>
 
             </div>
 
