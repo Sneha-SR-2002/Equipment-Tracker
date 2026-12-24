@@ -1,0 +1,60 @@
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: rgb(27, 24, 72);
+    border-bottom: 1px solid #ddd;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu-button {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: whitesmoke
+}
+
+.menu-items {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    
+}
+
+.navbar-title {
+    font-size: 22px;
+    margin: 0;
+    color: whitesmoke
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+}
+
+.user-icon {
+    width: 25px;
+    height: 25px;
+    color: whitesmoke
+}
+
+.user-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    color: inherit;
+}

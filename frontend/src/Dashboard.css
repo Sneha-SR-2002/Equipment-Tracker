@@ -1,0 +1,148 @@
+.dashboard {
+    min-height: 100vh;
+    background-color: #f6f6f6;
+    padding: 20px;
+}
+
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 300px;
+    padding: 10px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    ;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.search-box input {
+    background-color: white;
+    border: none;
+    outline: none;
+    width: 100%;
+    color: #222;
+}
+
+.add-button {
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+
+}
+
+.equipment-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+
+.equipment-card {
+    background-color: whitesmoke;
+    border: 1px solid #dbe3ed;
+    border-radius: 8px;
+    padding: 20px;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    min-height: 180px;
+    box-shadow: 2px 2px 5px #cccccc;
+}
+
+.edit-action {
+    text-align: right;
+}
+
+.equipment-details {
+    text-align: center;
+    margin: auto;
+}
+
+.delete-action {
+    text-align: right;
+}
+
+.edit-icon {
+    color: blue;
+    cursor: pointer;
+}
+
+.delete-icon {
+    color: red;
+    cursor: pointer;
+}
+
+.stock {
+    display: inline-block;
+    color: green;
+    background-color: #dcfce7;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.out-of-stock {
+    display: inline-block;
+    color: red;
+    background-color: #fee2e2;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.card-header {
+    display: flex;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.edit-form {
+    width: 400px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    background-color: #d1b8ab;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.edit-form h3 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.edit-form input,
+.edit-form select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: white;
+    color: #222;
+    box-sizing: border-box;
+}
+
+.edit-form button {
+    padding: 8px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+}
